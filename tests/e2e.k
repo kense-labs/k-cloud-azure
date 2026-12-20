@@ -10,5 +10,10 @@ fn main() {
     let none = cloud_azure::select_identity("tenant-1", false, false, false);
     assert(!none.ok && none.rc == 2);
     assert(cloud_azure::azure_diagnostic(none.rc) == "no_available_identity_provider");
+    assert(cloud_azure::azure_diagnostic(99) == "unknown_error");
+    let e1 = cloud_azure::select_identity("", true, true, true);
+    assert(!e1.ok && e1.rc == 1);
+    let r3 = cloud_azure::select_identity("tenant-1", false, false, true);
+    assert(r3.ok && r3.provider == 3);
     print("E2E OK");
 }
