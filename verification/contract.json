@@ -1,0 +1,8 @@
+{
+  "scope": "Azure 云身份凭据链选择器，按严格优先级（workload_identity > managed_identity > client_secret）选择有效身份源并校验租户非空。",
+  "domain": "3 类身份源可用位掩码 × 租户存在性共 16 组身份源裁决。",
+  "mutant": [
+    "    if has_workload { return IdentityChoice { ok: true, rc: 0, provider: 1 }; }",
+    "    if has_managed { return IdentityChoice { ok: true, rc: 0, provider: 2 }; }"
+  ]
+}
