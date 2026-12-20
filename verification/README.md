@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `236f932d4718a45d51035c480bf8071ff9c0caf5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `4eeef55785afa15524266d85900658de2bb240c4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Azure 云身份凭据链选择器，按严格优先级（workload_identity > managed_identity > client_secret）选择有效身份源并校验租户非空。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 7 个，为假的有 9 个。
 - 输入边界为3 类身份源可用位掩码 × 租户存在性共 16 组身份源裁决。

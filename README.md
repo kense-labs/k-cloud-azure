@@ -1,6 +1,6 @@
 # k-cloud-azure
 
-K0989 · 云身份适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0989 · 云身份适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Azure 云身份凭据链选择器，按严格优先级（workload_identity > managed_identity > client_secret）选择有效身份源并校验租户非空。
 
@@ -11,7 +11,7 @@ Azure 云身份凭据链选择器，按严格优先级（workload_identity > man
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cloud_azure;`：
 
 ```sh
-k add kense-labs/k-cloud-azure --version "^0.1.0"
+k add kense-labs/k-cloud-azure --version "^0.1.1"
 k lock
 k audit
 ```
