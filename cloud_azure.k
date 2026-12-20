@@ -1,7 +1,7 @@
 namespace cloud_azure;
 
 import std;
-import .internal.core;
+import .internal.cloud_azure_core;
 
 // provider: 1=workload_identity, 2=managed_identity, 3=client_secret
 struct IdentityChoice {
@@ -21,7 +21,7 @@ fn select_identity(tenant_id: const u8[:], has_workload: bool, has_managed: bool
     if tenant_id.len == 0 {
         return IdentityChoice { ok: false, rc: 1, provider: 0 };
     }
-    if !core::any_provider(has_workload, has_managed, has_secret) {
+    if !cloud_azure_core::any_provider(has_workload, has_managed, has_secret) {
         return IdentityChoice { ok: false, rc: 2, provider: 0 };
     }
     if has_workload { return IdentityChoice { ok: true, rc: 0, provider: 1 }; }

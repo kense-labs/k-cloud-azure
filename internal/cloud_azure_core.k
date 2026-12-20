@@ -1,4 +1,4 @@
-namespace core;
+namespace cloud_azure_core;
 
 import std;
 
