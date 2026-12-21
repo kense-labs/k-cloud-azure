@@ -10,14 +10,14 @@ struct IdentityChoice {
     provider: i64  = 0,
 }
 
-fn azure_diagnostic(rc: i64) -> const u8[:] {
+inline fn azure_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_azure_tenant_id"; }
     if rc == 2 { return "no_available_identity_provider"; }
     return "unknown_error";
 }
 
-fn select_identity(tenant_id: const u8[:], has_workload: bool, has_managed: bool, has_secret: bool) -> IdentityChoice {
+inline fn select_identity(tenant_id: const u8[:], has_workload: bool, has_managed: bool, has_secret: bool) -> IdentityChoice {
     if tenant_id.len == 0 {
         return IdentityChoice { ok: false, rc: 1, provider: 0 };
     }
